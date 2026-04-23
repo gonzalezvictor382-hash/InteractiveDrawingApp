@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawing App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="header-icon">✏️</div>
+      <h1 class="app-title">Drawing App</h1>
+      <p class="app-subtitle">Click and drag to draw</p>
+    </header>
+
+    <div class="toolbar">
+      <!-- Color Swatches -->
+      <div class="tool-group">
+        <label class="tool-label">Color</label>
+        <div class="color-swatches">
+          <button class="swatch active" data-color="#1a1a2e" style="background:#1a1a2e" title="Midnight"></button>
+          <button class="swatch" data-color="#e63946" style="background:#e63946" title="Red"></button>
+          <button class="swatch" data-color="#f4a261" style="background:#f4a261" title="Orange"></button>
+          <button class="swatch" data-color="#2a9d8f" style="background:#2a9d8f" title="Teal"></button>
+          <button class="swatch" data-color="#457b9d" style="background:#457b9d" title="Blue"></button>
+          <button class="swatch" data-color="#9b5de5" style="background:#9b5de5" title="Purple"></button>
+          <button class="swatch" data-color="#f72585" style="background:#f72585" title="Pink"></button>
+          <button class="swatch" data-color="#ffffff" style="background:#ffffff;border:2px solid #ccc" title="White"></button>
+        </div>
+        <input type="color" id="colorPicker" value="#1a1a2e" title="Custom color" />
+      </div>
+
+      <!-- Brush Size -->
+      <div class="tool-group">
+        <label class="tool-label">Size <span id="sizeDisplay">4</span>px</label>
+        <input type="range" id="brushSize" min="1" max="40" value="4" />
+      </div>
+
+      <!-- Mode -->
+      <div class="tool-group">
+        <label class="tool-label">Tool</label>
+        <div class="mode-buttons">
+          <button class="mode-btn active" id="brushBtn" title="Brush">🖌️ Brush</button>
+          <button class="mode-btn" id="eraseBtn" title="Eraser">🧹 Erase</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="tool-group actions">
+        <button class="action-btn save-btn" id="saveBtn" title="Save as PNG">💾 Save</button>
+        <button class="action-btn clear-btn" id="clearBtn" title="Clear canvas">🗑️ Clear</button>
+      </div>
+    </div>
+
+    <div class="canvas-container">
+      <canvas id="drawingCanvas"></canvas>
+    </div>
+
+    <footer class="app-footer">
+      <span>Spring 2026 · Assignment 2</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
